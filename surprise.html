@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Special Surprise ❤️</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+font-family:'Comic Sans MS', cursive;
+text-align:center;
+background:url('bg.jpg');
+background-size:cover;
+background-position:center;
+color:white;
+overflow-x:hidden;
+}
+
+.overlay{
+background:rgba(0,0,0,0.65);
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+h1{font-size:40px;}
+
+#typing{
+font-size:20px;
+width:85%;
+line-height:32px;
+min-height:150px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+margin:10px;
+}
+
+button:hover{
+background:#ff1e4d;
+}
+
+video{
+margin-top:20px;
+border-radius:20px;
+display:none;
+max-width:90%;
+}
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+color:#ff4d6d;
+padding:30px 40px;
+border-radius:20px;
+font-size:30px;
+display:none;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+z-index:1000;
+}
+
+.proposal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.95);
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-size:30px;
+text-align:center;
+padding:20px;
+}
+
+.finalText{
+font-size:24px;
+margin-top:20px;
+display:none;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+display:none;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay">
+
+<h1>For You My Love 💌</h1>
+
+<p id="typing"></p>
+
+<button onclick="showLovePopup()">Click For Something Important 💖</button>
+
+<button onclick="playVideo()">Watch Special Video 🎥</button>
+
+<video id="myVideo" controls>
+<source src="video.mp4" type="video/mp4">
+</video>
+
+</div>
+
+<div class="popup" id="lovePopup">
+I LOVE YOU ❤️
+</div>
+
+<div class="proposal" id="proposalScreen">
+Will You Always Be Mine? 💍❤️
+<div>
+<button onclick="yesClicked()">Yes 💖</button>
+<button id="noBtn" onmouseover="moveNo()">No 😏</button>
+</div>
+<div class="finalText" id="finalMsg">
+I know you would say yes 😘<br>
+And again Happy Birthday My Lovee ❤️🎂
+</div>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+
+/* MUSIC START */
+document.body.addEventListener("click", function(){
+document.getElementById("bgMusic").play();
+},{once:true});
+
+/* TYPING EFFECT WITH YOUR MESSAGE */
+var text = `HAPPY BIRTHDAY ANUSHKAA!!....
+Happy birthday to the most prettiest most beautiful most purest soul in this world happy birthday to the most precious person to me the most loving the most caring the most cutest person in my lifeee.<br>
+Happy birthdayy my wifeyy my love my motivator my helper my everything….!!
+I actually likee srslyy who is pratyush without her anushka what is pratyush without her anushka who is ths pratyush withut her companion without youu my babyy and I want you to be with me every year every month every week every day every houur every minute every secondd this pratyush need her anushka in every moment in his life....
+Likeee I never thought iw ould meet a person like a literally angel like you who just came inn my life and just aise bolte h na ki ek alag si chamak lekr aaye ho you are that who light up my life who made my life better I never thought that I will meet a girl on a random night and from that night my whole life is ginna change like from tht night my life is actually going to be better not just you really made my lifee likee kese hi boloo inna jyyaada pyyaara.
+And I wanna spent every single year of my life without I wanna be with you every birthday..
+I LOVEE YOUU SOO SOO SOO MUCHH MY BABEE I LOVEE YOUU SOO FKINN MUCHH ANUSHKAAAA 😭😭🫶🏻💗!!!!!`;
+
+var i = 0;
+var speed = 20;
+
+function typing(){
+if(i < text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typing, speed);
+}
+}
+typing();
+
+/* LOVE POPUP */
+function showLovePopup(){
+var popup=document.getElementById("lovePopup");
+popup.style.display="block";
+setTimeout(function(){
+popup.style.display="none";
+},3000);
+}
+
+/* VIDEO */
+function playVideo(){
+var video=document.getElementById("myVideo");
+video.style.display="block";
+video.play();
+video.onended=function(){
+document.getElementById("proposalScreen").style.display="flex";
+};
+}
+
+/* NO BUTTON RUN */
+function moveNo(){
+var btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.left=Math.random()*80+"%";
+btn.style.top=Math.random()*80+"%";
+}
+
+/* YES CLICK */
+function yesClicked(){
+document.getElementById("finalMsg").style.display="block";
+startFireworks();
+}
+
+/* FIREWORKS */
+var canvas=document.getElementById("fireworks");
+var ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function startFireworks(){
+canvas.style.display="block";
+for(let i=0;i<15;i++){
+setTimeout(createFirework,i*300);
+}
+}
+
+function createFirework(){
+var x=Math.random()*canvas.width;
+var y=Math.random()*canvas.height/2;
+for(let i=0;i<40;i++){
+let angle=Math.random()*2*Math.PI;
+let speed=Math.random()*4;
+let dx=Math.cos(angle)*speed;
+let dy=Math.sin(angle)*speed;
+let life=50;
+let interval=setInterval(function(){
+ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+ctx.fillRect(x,y,3,3);
+x+=dx;
+y+=dy;
+life--;
+if(life<=0) clearInterval(interval);
+},20);
+}
+}
+
+</script>
+
+</body>
+</html>
